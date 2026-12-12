@@ -194,3 +194,16 @@ body {
     width: 16px;
     height: 16px;
 }
+
+/* DASHBOARD HEADER */
+
+.dashboard-page {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 100px auto;
+}
+
+.dashboard-page header,
+.dashboard-page footer {
+    grid-column: 1 / 3;
+}
