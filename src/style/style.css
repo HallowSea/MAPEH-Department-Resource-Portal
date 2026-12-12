@@ -1,3 +1,5 @@
+@import "page.css";
+
 :root {
     --primary: #facc15;
     --primary-dark: #eab308;
@@ -15,6 +17,50 @@
 
 body {
     font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* SKELETON LOADER */
+
+.is-loading {
+}
+
+.loaded-content {
+}
+
+.card.is-loading .loaded-content,
+.card:not(.is-loading) .skeleton-content {
+    display: none;
+}
+
+.skeleton {
+    background: #eee;
+    background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
+    background-size: 200% 100%;
+    animation: shine 1500ms linear infinite;
+}
+
+.skeleton-image {
+    height: 100px;
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.skeleton-title {
+    height: 20px;
+    width: 60%;
+    margin-bottom: 12px;
+}
+
+@keyframes shine {
+    to {
+        background-position-x: -200%;
+    }
+}
+
+/* CARDS / TEMPLATABLE CONTAINERS */
+
+.card {
 }
 
 /* LOGOS */
