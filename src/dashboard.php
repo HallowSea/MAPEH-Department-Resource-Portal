@@ -6,17 +6,17 @@ require __DIR__ . "/templates.php";
 
 $navigation = [
     "MASTER TEACHER" => [
-        'overview'  => 'Overview',
-        'queue'     => 'Review Queue',
-        'library'   => 'Approved Library',
-        'history'   => 'Review History',
+        'overview' => ['Overview', 'views/overview.php'],
+        'queue'    => ['Review Queue', 'views/master/review_queue.php'],
+        'library'  => ['Approved Library', 'views/approved_library.php'],
+        'history'  => ['Review History', 'views/master/review_history.php'],
     ],
     "TEACHER" => [
-        'overview'   => 'Overview',
-        'materials'  => 'My Materials',
-        'create'     => 'Create Material',
-        'codes'      => 'Access Codes',
-        'library'    => 'Approved Library',
+        'overview'  => ['Overview', 'views/overview.php'],
+        'materials' => ['My Materials', 'views/teacher/my_materials.php'],
+        'create'    => ['Create Material', 'views/teacher/create_material.php'],
+        'codes'     => ['Access Codes', 'views/teacher/access_codes.php'],
+        'library'   => ['Approved Library', 'views/approved_library.php'],
     ],
 ];
 
@@ -25,13 +25,8 @@ $workspace_labels = [
     "TEACHER"        => "Teachers Workspace",
 ];
 
-$default_views = [
-    "MASTER TEACHER" => 'overview',
-    "TEACHER"        => 'overview',
-];
-
 $menu = $navigation[$user_type] ?? [];
-$current_view = $_GET['view'] ?? ($default_views[$user_type] ?? 'overview');
+$current_view = $_GET['view'] ?? 'overview';
 ?>
 
 <!DOCTYPE html>
@@ -47,6 +42,7 @@ $current_view = $_GET['view'] ?? ($default_views[$user_type] ?? 'overview');
     <header class="dashboard-header">
         <div class="header-left">
             <a href="dashboard.php" class="brand">
+                <span class="icon-25 brand-icon"></span>
                 <span class="brand-name">LagroSource</span>
                 <span class="brand-tagline">Learning Resource Portal</span>
             </a>
@@ -60,21 +56,21 @@ $current_view = $_GET['view'] ?? ($default_views[$user_type] ?? 'overview');
                     <span class="user-name">Maria Santos</span>
                     <span class="user-role">Master Teacher &bull; Grade 7</span>
                 </span>
-                <span class="icon"></span>
+                <span class="dropdown-icon"></span>
             </button>
 
             <button type="button" class="notif-btn" aria-label="Notifications">
-                <span class="icon"></span>
+                <span class="notification-icon"></span>
                 <span class="notif-dot"></span>
             </button>
         </div>
     </header>
     <aside class="sidebar">
         <div class="sidebar-top">
-            <p class="sidebar-label"><?= htmlspecialchars($workspace_labels[$page_type] ?? '') ?></p>
+            <p class="sidebar-label"><?= htmlspecialchars($workspace_labels[$user_type] ?? '') ?></p>
 
             <nav class="sidebar-nav" aria-label="Dashboard navigation">
-                <?php foreach ($menu as $key => $label): ?>
+                <?php foreach ($menu as $key => [$label, $filePath]): ?>
                     <a href="?view=<?= urlencode($key) ?>"
                     class="sidebar-link<?= $current_view === $key ? ' active' : '' ?>"
                     <?= $current_view === $key ? 'aria-current="page"' : '' ?>>
@@ -93,18 +89,19 @@ $current_view = $_GET['view'] ?? ($default_views[$user_type] ?? 'overview');
     </aside>
     <main>
         <?php
-
-        if ($page_type === "TEACHER") {
-                if ($current_view && is_file($current_view)) {
-                    require $current_view;
-                } else {
-                    echo '<p>This page is not available yet.</p>';
-                }
-        } else if ($page_type === "MASTER TEACHER") {
-
-        }
+            if ($current_view && is_file($menu[$current_view][1])) {
+                require $menu[$current_view][1]; 
+                // from menu check what the user type is, from that what navigation was clicked,
+                // (for example overview) then select the file path by selecting the 2nd in the table (1)
+            } else {
+                ?>
+                <section class="page-unavailable">
+                    <p>This page is not available yet.</p>
+                </section>
+                <?php
+            }
         ?>
-        <?php pageFooter() ?> <!-- the page's footer-don't change anything anymore here !-->
+        <?php pageFooter() ?>
     </main>
 </body>
 </html>
